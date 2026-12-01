@@ -188,6 +188,22 @@ Object oZoomLiga is a cWebView
     End_Procedure
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Boolean bHasRecord
+        Get HasRecord of (Server(Self)) to bHasRecord
+
+        If (bHasRecord) Begin
+            Send SetHeaderCaption ("Liga:" * Trim(liga.Nombre))
+            Send SetBreadcrumbCaption (Trim(liga.Nombre))
+            WebSet pbRender of oVerEquipos_btn to True
+            WebSet pbRender of oEquipos_lst to True
+        End
+        Else Begin
+            Send SetHeaderCaption "Nueva Liga"
+            Send SetBreadcrumbCaption "Nueva"
+            WebSet pbRender of oVerEquipos_btn to False
+            WebSet pbRender of oEquipos_lst to False
+        End
+        
         Case Begin
             Case (NavigateData.eNavigateType = nfFromMain)
                 // If from main, this is a propbably a main file Select to Zoom.

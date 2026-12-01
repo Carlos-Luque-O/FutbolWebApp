@@ -76,7 +76,7 @@ Object oSelectPosicion is a cWebView
 
             Case Begin
                 Case (NavigateData.eNavigateType = nfFromParent)
-                    Send NavigateForward of oZoomPosicion Self
+                    Send NavigatePath
                     Case Break
 
                 Case (NavigateData.eNavigateType = nfFromChild)
@@ -88,7 +88,7 @@ Object oSelectPosicion is a cWebView
                     Case Break
 
                 Case Else // must be nfUndefined
-                    Send NavigateForward of oZoomPosicion Self
+                    Send NavigatePath
 
             Case End
         End_Procedure
@@ -134,21 +134,26 @@ Object oSelectPosicion is a cWebView
 
         Case Begin
             Case (NavigateData.eNavigateType = nfFromParent)
-                // If from parent, this is a constrained drill down
+                WebSet pbRender of oDetailButton to True
+                Send SetHeaderCaption "Posiciones"
+                Send SetBreadcrumbCaption "Posiciones"
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromChild)
-                // If from child, this is a probably a parent lookup from a Zoom
-                Case Break
-
-            Case (NavigateData.eNavigateType = nfFromMain)
-                // If from main, this is a probably a main-file lookup from a Zoom
                 WebSet pbRender of oDetailButton to False
+                Send SetHeaderCaption "Seleccionar Posición"
+                Send SetBreadcrumbCaption "Seleccionar"
                 Case Break
-
-            Case Else // must be nfUndefined
-                // This may be the start of a drilldown query or this may be used for some kind of custom query.
-
+            Case (NavigateData.eNavigateType = nfFromMain)
+                WebSet pbRender of oDetailButton to False
+                Send SetHeaderCaption "Seleccionar Posición"
+                Send SetBreadcrumbCaption "Seleccionar"
+                Case Break
+            
+            Case Else 
+                WebSet pbRender of oDetailButton to True
+                Send SetHeaderCaption "Lista de Posiciones"
+                Send SetBreadcrumbCaption "Posiciones"
         Case End
 
     End_Procedure

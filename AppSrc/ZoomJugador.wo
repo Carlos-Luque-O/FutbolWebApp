@@ -78,6 +78,15 @@ Object oZoomJugador is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "ID Equipo"
+            Set pbEnabled to False
+        End_Object
+        
+        Object oequipoNombre is a cWebForm
+            Entry_Item equipo.Nombre
+            Set piColumnSpan to 10
+            Set piColumnIndex to 2
+            Set peLabelPosition to lpTop
+            Set psLabel to "Equipo"
             Set pbPromptButton to True
             
             WebRegisterPath ntNavigateForward oSelectEquipo
@@ -85,13 +94,12 @@ Object oZoomJugador is a cWebView
             Procedure OnPrompt
                 Send NavigatePath
             End_Procedure
-        End_Object 
+        End_Object
 
         /* ¿Hay relación entre estas vistas?
         No existe relación directa entre ambas vistas porque en la base de datos es una relación muchos a muchos (N:M) resuelta mediante la tabla intermedia jugadorposicion.
         Como ZoomJugador solo tiene los Data Dictionaries de jugador, equipo y liga, y SelectPosicion solo utiliza el de posicion, DataFlex no detecta ningún vínculo padre-hijo ni de tabla principal entre ellas, por lo que navega en modo nfUndefined mostrando todas las posiciones sin filtrar. */
         
-        Object oVerPosiciones_btn is a cWebButton
         Object oVerPosiciones_btn is a cWebButton
             Set psCaption to "Ver Posiciones"
             Set piColumnSpan to 4
@@ -103,8 +111,7 @@ Object oZoomJugador is a cWebView
                 Send NavigatePath
             End_Procedure
         End_Object
-
-    End_Object 
+    End_Object
 
     Object oActionGroup is a cWebMenuGroup
 
@@ -186,6 +193,18 @@ Object oZoomJugador is a cWebView
     End_Procedure
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Boolean bHasRecord
+        Get HasRecord of (Server(Self)) to bHasRecord
+
+        If (bHasRecord) Begin
+            Send SetHeaderCaption ("Jugador:" * Trim(jugador.Nombre) * Trim(jugador.Apellido))
+            Send SetBreadcrumbCaption (Trim(jugador.Nombre) * Trim(jugador.Apellido))
+        End
+        Else Begin
+            Send SetHeaderCaption "Nuevo Jugador"
+            Send SetBreadcrumbCaption "Nuevo"
+        End
+        
         Case Begin
             Case (NavigateData.eNavigateType = nfFromMain)
                 // If from main, this is a propbably a main file Select to Zoom.

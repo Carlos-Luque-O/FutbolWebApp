@@ -104,7 +104,7 @@ Object oSelectEntrenador is a cWebView
 
             Case Begin
                 Case (NavigateData.eNavigateType = nfFromParent)
-                    Send NavigateForward of oZoomEntrenador Self
+                    Send NavigatePath
                     Case Break
 
                 Case (NavigateData.eNavigateType = nfFromChild)
@@ -116,7 +116,7 @@ Object oSelectEntrenador is a cWebView
                     Case Break
 
                 Case Else // must be nfUndefined
-                    Send NavigateForward of oZoomEntrenador Self
+                    Send NavigatePath
 
             Case End
         End_Procedure
@@ -162,21 +162,21 @@ Object oSelectEntrenador is a cWebView
 
         Case Begin
             Case (NavigateData.eNavigateType = nfFromParent)
-                // If from parent, this is a constrained drill down
+                WebSet pbRender of oDetailButton to True
+                Send SetHeaderCaption ("Entrenadores de" * Trim(equipo.Nombre))
+                Send SetBreadcrumbCaption ("Entrenadores (" + Trim(equipo.Nombre) + ")")
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromChild)
-                // If from child, this is a probably a parent lookup from a Zoom
-                Case Break
-
-            Case (NavigateData.eNavigateType = nfFromMain)
-                // If from main, this is a probably a main-file lookup from a Zoom
                 WebSet pbRender of oDetailButton to False
+                Send SetHeaderCaption "Seleccionar Entrenador"
+                Send SetBreadcrumbCaption "Seleccionar"
                 Case Break
 
-            Case Else // must be nfUndefined
-                // This may be the start of a drilldown query or this may be used for some kind of custom query.
-
+            Case Else
+                WebSet pbRender of oDetailButton to True
+                Send SetHeaderCaption "Lista de Entrenadores"
+                Send SetBreadcrumbCaption "Entrenadores"
         Case End
 
     End_Procedure
