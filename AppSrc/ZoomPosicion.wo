@@ -127,6 +127,18 @@ Object oZoomPosicion is a cWebView
     End_Procedure
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Boolean bHasRecord
+        Get HasRecord of (Server(Self)) to bHasRecord
+
+        If (bHasRecord) Begin
+            Send SetHeaderCaption ("Posición:" * Trim(posicion.Nombre))
+            Send SetBreadcrumbCaption (Trim(posicion.Nombre))
+        End
+        Else Begin
+            Send SetHeaderCaption "Nueva Posición"
+            Send SetBreadcrumbCaption "Nueva"
+        End
+        
         Case Begin
             Case (NavigateData.eNavigateType = nfFromMain)
                 // If from main, this is a propbably a main file Select to Zoom.

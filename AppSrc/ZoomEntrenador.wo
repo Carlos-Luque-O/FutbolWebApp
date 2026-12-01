@@ -78,7 +78,17 @@ Object oZoomEntrenador is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "ID Equipo"
+            Set pbEnabled to False
+        End_Object
+        
+        Object oequipoNombre is a cWebForm
+            Entry_Item equipo.Nombre
+            Set piColumnSpan to 10
+            Set piColumnIndex to 2
+            Set peLabelPosition to lpTop
+            Set psLabel to "Equipo"
             Set pbPromptButton to True
+
 
             WebRegisterPath ntNavigateForward oSelectEquipo
 
@@ -168,6 +178,18 @@ Object oZoomEntrenador is a cWebView
     End_Procedure
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Boolean bHasRecord
+        Get HasRecord of (Server(Self)) to bHasRecord
+
+        If (bHasRecord) Begin
+            Send SetHeaderCaption ("Entrenador:" * Trim(entrenador.Nombre) * Trim(entrenador.Apellido))
+            Send SetBreadcrumbCaption (Trim(entrenador.Nombre) * Trim(entrenador.Apellido))
+        End
+        Else Begin
+            Send SetHeaderCaption "Nuevo Entrenador"
+            Send SetBreadcrumbCaption "Nuevo"
+        End
+        
         Case Begin
             Case (NavigateData.eNavigateType = nfFromMain)
                 // If from main, this is a propbably a main file Select to Zoom.

@@ -87,7 +87,7 @@ Object oSelectEquipo is a cWebView
 
             Case Begin
                 Case (NavigateData.eNavigateType = nfFromParent)
-                    Send NavigateForward of oZoomEquipo Self
+                    Send NavigatePath
                     Case Break
 
                 Case (NavigateData.eNavigateType = nfFromChild)
@@ -99,7 +99,7 @@ Object oSelectEquipo is a cWebView
                     Case Break
 
                 Case Else // must be nfUndefined
-                    Send NavigateForward of oZoomEquipo Self
+                    Send NavigatePath
 
             Case End
         End_Procedure
@@ -145,21 +145,27 @@ Object oSelectEquipo is a cWebView
 
         Case Begin
             Case (NavigateData.eNavigateType = nfFromParent)
-                // If from parent, this is a constrained drill down
+                WebSet pbRender of oDetailButton to True
+                Send SetHeaderCaption ("Equipos de" * Trim(liga.Nombre))
+                Send SetBreadcrumbCaption ("Equipos (" + Trim(liga.Nombre) + ")")
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromChild)
-                // If from child, this is a probably a parent lookup from a Zoom
-                Case Break
-
-            Case (NavigateData.eNavigateType = nfFromMain)
-                // If from main, this is a probably a main-file lookup from a Zoom
                 WebSet pbRender of oDetailButton to False
+                Send SetHeaderCaption "Seleccionar Equipo"
+                Send SetBreadcrumbCaption "Seleccionar"
+                Case Break
+                
+            Case (NavigateData.eNavigateType = nfFromMain)
+                WebSet pbRender of oDetailButton to False
+                Send SetHeaderCaption "Seleccionar Equipo"
+                Send SetBreadcrumbCaption "Seleccionar"
                 Case Break
 
-            Case Else // must be nfUndefined
-                // This may be the start of a drilldown query or this may be used for some kind of custom query.
-
+            Case Else
+                WebSet pbRender of oDetailButton to True
+                Send SetHeaderCaption "Equipos"
+                Send SetBreadcrumbCaption "Equipos"
         Case End
 
     End_Procedure
