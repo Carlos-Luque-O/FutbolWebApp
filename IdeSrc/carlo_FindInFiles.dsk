@@ -1,12 +1,12 @@
 [Header]
 Mask=*.src;*.vw;*.sl;*.dg;*.rv;*.bp;*.pkg;*.wo;*.dd;*.inc;*.tpl;*.dfo;*.asp;*.asa;*.html;*.css;*.js
-Active=0
+Active=1
 SubDirectories=1
 WholeWordOnly=0
 RegularExpression=0
-SearchWhere=0
+SearchWhere=1
 Location=C:\DataFlex Projects\FutbolWebApp\IdeSrc\carlo_FindInFiles.dsk
-[C:\DataFlex Projects\FutbolWebApp\AppSrc]
+[C:\DataFlex Projects\FutbolWebApp]
 IsEnabled=1
 [C:\DataFlex Projects\FutbolWebApp\DDSrc]
 IsEnabled=1
