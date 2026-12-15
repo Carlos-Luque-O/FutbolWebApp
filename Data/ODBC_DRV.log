@@ -253,3 +253,84 @@ List of tables that experienced errors while converting:
 Finished conversion at 12/11/2026 16:28:23,732
 Total conversion time: 0:0:0:0,809
 ////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////
+Starting conversion at 10/12/2026 20:53:50,998
+////////////////////////////////////////////////////////////
+Progress:ERROR 4402: Connection Id '' not found
+ERROR 4402: Connection Id '' not found
+
+------------------------------------------------------------
+Converting Recnum table: 9, WebAppUser, WebAppUser
+Progress:Start time: 10/12/2026 20:53:51,001
+Start time: 10/12/2026 20:53:51,001
+Structure_Start
+Structure_Copy
+Set_Attribute DF_FILE_RECNUM_TABLE to 0
+Replacing recnum with primary index:1
+Set_Attribute DF_FILE_PRIMARY_INDEX to 1
+Set_Attribute DF_INDEX_SQL_PRIMARY_KEY to 1
+AssignMinimalLength
+RealignOverlaps
+Structure_End
+Progress:Creating new table.
+Creating new table.
+Progress:ERROR 12289: Error general42S01 (1050)--[MySQL][ODBC 26.10(w) Driver][mysqld-26.10.0]Table 'webappuser' already exists  Table = WebAppUser (0), Source = ODBC_DRV.Structure_End.CreateTable
+ERROR 12289: Error general42S01 (1050)--[MySQL][ODBC 26.10(w) Driver][mysqld-26.10.0]Table 'webappuser' already exists  Table = WebAppUser (0), Source = ODBC_DRV.Structure_End.CreateTable
+Progress:End time: 10/12/2026 20:53:51,014
+End time: 10/12/2026 20:53:51,014
+Progress:Total time to convert table: 0:0:0:0,013
+Total time to convert table: 0:0:0:0,013
+
+------------------------------------------------------------
+Converting Recnum table: 10, WebAppSession, WebAppSession
+Progress:Start time: 10/12/2026 20:53:51,016
+Start time: 10/12/2026 20:53:51,016
+Structure_Start
+Structure_Copy
+Set_Attribute DF_FILE_RECNUM_TABLE to 0
+Replacing recnum with primary index:1
+Set_Attribute DF_FILE_PRIMARY_INDEX to 1
+Set_Attribute DF_INDEX_SQL_PRIMARY_KEY to 1
+AssignMinimalLength
+RealignOverlaps
+Structure_End
+Progress:Creating new table.
+Creating new table.
+Progress:ERROR 12289: Error general42S01 (1050)--[MySQL][ODBC 26.10(w) Driver][mysqld-26.10.0]Table 'webappsession' already exists  Table = WebAppSession (0), Source = ODBC_DRV.Structure_End.CreateTable
+ERROR 12289: Error general42S01 (1050)--[MySQL][ODBC 26.10(w) Driver][mysqld-26.10.0]Table 'webappsession' already exists  Table = WebAppSession (0), Source = ODBC_DRV.Structure_End.CreateTable
+Progress:End time: 10/12/2026 20:53:51,024
+End time: 10/12/2026 20:53:51,024
+Progress:Total time to convert table: 0:0:0:0,008
+Total time to convert table: 0:0:0:0,008
+
+------------------------------------------------------------
+Converting Recnum table: 11, WebAppServerProps, WebAppServerProps
+Progress:Start time: 10/12/2026 20:53:51,026
+Start time: 10/12/2026 20:53:51,026
+Structure_Start
+Structure_Copy
+Set_Attribute DF_FILE_RECNUM_TABLE to 0
+Replacing recnum with primary index:1
+Set_Attribute DF_FILE_PRIMARY_INDEX to 1
+Set_Attribute DF_INDEX_SQL_PRIMARY_KEY to 1
+AssignMinimalLength
+RealignOverlaps
+Structure_End
+Progress:Creating new table.
+Creating new table.
+Progress:ERROR 12289: Error general42S01 (1050)--[MySQL][ODBC 26.10(w) Driver][mysqld-26.10.0]Table 'webappserverprops' already exists  Table = WebAppServerProps (0), Source = ODBC_DRV.Structure_End.CreateTable
+ERROR 12289: Error general42S01 (1050)--[MySQL][ODBC 26.10(w) Driver][mysqld-26.10.0]Table 'webappserverprops' already exists  Table = WebAppServerProps (0), Source = ODBC_DRV.Structure_End.CreateTable
+Progress:End time: 10/12/2026 20:53:51,032
+End time: 10/12/2026 20:53:51,032
+Progress:Total time to convert table: 0:0:0:0,006
+Total time to convert table: 0:0:0:0,006
+
+############################################################
+List of tables that experienced errors while converting:
+   WebAppUse- Unable to create.
+   WebAppSes- Unable to create.
+   WebAppSer- Unable to create.
+////////////////////////////////////////////////////////////
+Finished conversion at 10/12/2026 20:53:51,034
+Total conversion time: 0:0:0:0,034
+////////////////////////////////////////////////////////////

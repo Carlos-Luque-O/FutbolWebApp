@@ -8,10 +8,15 @@ Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
 Use cWebCombo.pkg
+Use cWebButton.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 Use cjugadorDataDictionary.dd
+Use cposicionDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
 
 Object oZoomJugador is a cWebView
     Set piColumnCount to 12
@@ -26,16 +31,25 @@ Object oZoomJugador is a cWebView
     End_Object 
 
     Object oequipo_DD is a cequipoDataDictionary
-        Set DDO_Server To oliga_DD
+        Set DDO_Server to oliga_DD
     End_Object 
 
     Object ojugador_DD is a cjugadorDataDictionary
-        Set DDO_Server To oequipo_DD
+        Set DDO_Server to oequipo_DD
     End_Object 
+    
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object
+    
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+        Set Constrain_File to jugador.File_Number
+        Set Ordering to 2
+    End_Object
 
-    Set Main_DD To ojugador_DD
-    Set Server  To ojugador_DD
-
+    Set Main_DD to ojugador_DD
+    Set Server  to ojugador_DD
 
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
@@ -111,6 +125,45 @@ Object oZoomJugador is a cWebView
             Procedure OnClick
                 Send NavigatePath
             End_Procedure
+        End_Object
+    
+    Object oEditarPosiciones_btn is a cWebButton
+            Set psCaption to "Editar Posiciones"
+            Set piColumnSpan to 4
+            Set piColumnIndex to 4
+
+            WebRegisterPath ntNavigateForward oSelectJugadorPosicion
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+            
+            Procedure OnNavigateBack tWebNavigateData NavigateData Handle hoInvokedView Handle hoInvokedObject
+                Forward Send OnNavigateBack NavigateData hoInvokedView hoInvokedObject
+
+                Send Clear of ojugadorposicion_DD
+                Send Find of ojugadorposicion_DD FIRST_RECORD 2
+                Send GridRefresh of oPosicionesJugador_lst
+            End_Procedure
+        End_Object
+
+        Object oPosicionesJugador_lst is a cWebList
+            Set Server to ojugadorposicion_DD
+            Set piColumnSpan to 12
+            Set piColumnIndex to 0
+            Set piHeight to 200
+
+            Object oPosID_col is a cWebColumn
+                Entry_Item posicion.ID
+                Set psCaption to "ID"
+                Set piWidth to 20
+            End_Object
+
+            Object oPosNombre_col is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posición"
+                Set piWidth to 80
+            End_Object
         End_Object
     End_Object
 
@@ -195,15 +248,25 @@ Object oZoomJugador is a cWebView
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
         Boolean bHasRecord
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+        
         Get HasRecord of (Server(Self)) to bHasRecord
 
         If (bHasRecord) Begin
             Send SetHeaderCaption ("Jugador:" * Trim(jugador.Nombre) * Trim(jugador.Apellido))
             Send SetBreadcrumbCaption (Trim(jugador.Nombre) * Trim(jugador.Apellido))
+            WebSet pbRender of oEditarPosiciones_btn to True
+            WebSet pbRender of oPosicionesJugador_lst to True
+            Send Clear of ojugadorposicion_DD
+            Send Rebuild_Constraints of ojugadorposicion_DD
+            Send Find of ojugadorposicion_DD FIRST_RECORD 2
+            Send GridRefresh of oPosicionesJugador_lst
         End
         Else Begin
             Send SetHeaderCaption "Nuevo Jugador"
             Send SetBreadcrumbCaption "Nuevo"
+            WebSet pbRender of oEditarPosiciones_btn to False
+            WebSet pbRender of oPosicionesJugador_lst to False
         End
         
         Case Begin

@@ -1,5 +1,5 @@
-#REPLACE FILE7 CodeMast
-#REPLACE CodeMast.Recnum |FN7,0
-#REPLACE CodeMast.Type |FS7,1
-#REPLACE CodeMast.Code |FS7,2
-#REPLACE CodeMast.Description |FS7,3
+﻿#REPLACE FILE7 CodeMast
+#REPLACE CodeMast.File_Number |CI254
+#REPLACE CodeMast.Type |FS254,1
+#REPLACE CodeMast.Code |FS254,2
+#REPLACE CodeMast.Description |FS254,3
